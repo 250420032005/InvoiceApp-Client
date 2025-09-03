@@ -1,0 +1,78 @@
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-12 border border-success p-4 rounded-3 shadow-sm bg-light">
+      <!-- Header -->
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-success mb-0">Invoices</h2>
+        <div class="d-flex align-items-center gap-2">
+          <button
+            class="btn btn-success rounded-3 px-3 py-1"
+            routerLink="/user/invoices/createinvoice"
+          >
+            + Add
+          </button>
+          <button
+            class="btn btn-primary rounded-3 px-3 py-1"
+            routerLink="/user/customers"
+          >
+            Customers
+          </button>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-responsive rounded-4 shadow-sm border border-secondary">
+        <table class="table table-hover mb-0">
+          <thead class="table-dark text-center">
+            <tr>
+              <th class="fs-6 fw-bold">Invoice #</th>
+              <th class="fs-6 fw-bold">Customer</th>
+              <th class="fs-6 fw-bold">Total Amount</th>
+              <th class="fs-6 fw-bold">Tax</th>
+              <th class="fs-6 fw-bold">Net Amount</th>
+              <th class="fs-6 fw-bold">Address</th>
+              <th class="fs-6 fw-bold">Date</th>
+              <th class="fs-6 fw-bold">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="text-center align-middle">
+            <tr *ngFor="let invoice of invoices">
+              <td>{{ invoice.invoiceNumber }}</td>
+              <td>{{ invoice.customerName }}</td>
+              <td>${{ invoice.totalAmount }}</td>
+              <td>{{ invoice.tax * 100 }}%</td>
+              <td>${{ invoice.netTotal }}</td>
+              <td>{{ invoice.deliveryAddress }}</td>
+              <td>{{ invoice.invoiceDate` | date : "shortDate" }}</td>
+              <td>
+                <button
+                  class="btn btn-sm btn-warning me-2"
+                  (click)="editInvoice(invoice.id)"
+                >
+                  Edit
+                </button>
+                <button
+                  class="btn btn-sm btn-danger"
+                  (click)="deleteInvoice(invoice.id)"
+                >
+                  Delete
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Add Invoice Button -->
+      <div class="mt-4">
+        <button
+          class="btn btn-success w-100 rounded-3 py-2"
+          routerLink="/user/invoices/createinvoice"
+        >
+          Create a New Invoice
+        </button>
+      </div>
+    </div>
+  </div>
+  <button class="btn btn-danger mt-2" (click)="logOut()">Log Out</button>
+</div>

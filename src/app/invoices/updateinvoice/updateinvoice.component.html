@@ -1,0 +1,140 @@
+<div class="container mt-4" *ngIf="updateInvoiceInfo">
+  <div class="row">
+    <div class="col-12 border border-success p-4 rounded-3 shadow-sm bg-light">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-success">Invoice No: {{ onEditInvoice?.id }}</h2>
+      </div>
+
+      <form [formGroup]="updateInvoiceInfo" (ngSubmit)="saveInvoice()">
+        <!-- Invoice Fields -->
+        <div class="row g-4">
+          <div class="col-md-4">
+            <label for="customer" class="form-label fw-semibold"
+              >Customer</label
+            >
+            <select
+              id="customer"
+              class="form-control"
+              formControlName="customerId"
+              (click)="loadCustomers()"
+            >
+              <option
+                *ngFor="let customer of customers"
+                [ngValue]="customer.id"
+              >
+                {{ customer.title }}
+              </option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label for="address" class="form-label fw-semibold">Address</label>
+            <textarea
+              id="address"
+              formControlName="deliveryAddress"
+              class="form-control"
+              rows="1"
+            ></textarea>
+          </div>
+
+          <div class="col-md-4">
+            <label for="due" class="form-label fw-semibold">Due</label>
+            <input
+              id="due"
+              type="date"
+              formControlName="invoiceDate"
+              class="form-control bg-white shadow-sm"
+            />
+          </div>
+        </div>
+
+        <!-- Invoice Lines Table -->
+        <div class="table-responsive mt-4">
+          <table class="table table-bordered shadow-sm">
+            <thead class="table-success text-dark">
+              <tr>
+                <th>#</th>
+                <th>Item Name</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody formArrayName="invoiceLines">
+              <tr
+                *ngFor="let line of invoiceLines.controls; let i = index"
+                [formGroupName]="i"
+              >
+                <td>{{ i + 1 }}</td>
+                <td>
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="itemName"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    class="form-control"
+                    formControlName="quantity"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    class="form-control"
+                    formControlName="price"
+                  />
+                </td>
+                <td>
+                  <button
+                    type="button"
+                    class="btn btn-danger btn-sm"
+                    (click)="removeItem(i)"
+                  >
+                    Remove
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Buttons -->
+        <div class="mt-3">
+          <button
+            type="button"
+            class="btn btn-success mb-3"
+            (click)="addNewItem()"
+          >
+            + Add Item
+          </button>
+
+          <div class="row g-3 mb-3">
+            <div class="col-lg-4">
+              <label class="form-label">Tax (XX% / 0.XX)</label>
+
+              <input type="number" class="form-control" formControlName="tax" />
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              routerLink="/user/invoices"
+            >
+              Back
+            </button>
+            <button class="btn btn-primary" type="submit">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="text-center mt-4" *ngIf="!updateInvoiceInfo">
+  <p>Loading invoice...</p>
+</div>

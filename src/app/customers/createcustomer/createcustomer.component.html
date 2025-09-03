@@ -1,0 +1,62 @@
+<form
+  class="container mt-5 d-flex justify-content-center"
+  [formGroup]="newCustomerForm"
+>
+  <div
+    class="card shadow-sm p-4 rounded-3 w-100"
+    style="max-width: 1200px; border: 1px solid #0d6efd"
+  >
+    <h3 class="text-primary mb-4">New Customer</h3>
+
+    <div class="row g-3 mb-3">
+      <div class="col-lg-6">
+        <label class="form-label"
+          >Title <span class="text-danger">*</span></label
+        >
+        <input
+          type="text"
+          class="form-control"
+          formControlName="title"
+          placeholder="Enter customer title"
+        />
+      </div>
+
+      <div class="col-lg-6">
+        <label class="form-label"
+          >Address <span class="text-danger">*</span></label
+        >
+        <input
+          type="text"
+          class="form-control"
+          formControlName="address"
+          placeholder="Enter customer address"
+        />
+      </div>
+
+      <div class="col-lg-6">
+        <label class="form-label"
+          >Email <span class="text-danger">*</span></label
+        >
+        <input
+          type="email"
+          class="form-control"
+          formControlName="email"
+          placeholder="Enter customer email"
+        />
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between mt-4">
+      <button
+        routerLink="/user/customers"
+        type="button"
+        class="btn btn-secondary"
+      >
+        Back
+      </button>
+      <button type="button" class="btn btn-success" (click)="onSubmit()">
+        Save
+      </button>
+    </div>
+  </div>
+</form>

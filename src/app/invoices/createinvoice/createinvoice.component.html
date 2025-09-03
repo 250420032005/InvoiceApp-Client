@@ -1,0 +1,123 @@
+<form
+  [formGroup]="invoiceForm"
+  (ngSubmit)="saveInvoice()"
+  class="container mt-5 d-flex justify-content-center"
+>
+  <div class="card shadow-sm p-4 rounded-3 w-100" style="max-width: 1200px">
+    <h3 class="text-success mb-4">Create Invoice</h3>
+
+    <!-- Customer & Address -->
+    <div class="row g-3 mb-3">
+      <div class="col-lg-6">
+        <label class="form-label"
+          >Customer <span class="text-danger">*</span></label
+        >
+        <select
+          class="form-control"
+          formControlName="customerId"
+          (click)="loadCustomers()"
+        >
+          <option *ngFor="let customer of customers" [value]="customer.id">
+            {{ customer.title }}
+          </option>
+        </select>
+      </div>
+
+      <div class="col-lg-6">
+        <label class="form-label"
+          >Address <span class="text-danger">*</span></label
+        >
+        <textarea
+          formControlName="deliveryAddress"
+          class="form-control"
+          rows="1"
+        ></textarea>
+      </div>
+
+      <div class="col-lg-6">
+        <label class="form-label">Date</label>
+        <input type="date" class="form-control" formControlName="invoiceDate" />
+      </div>
+    </div>
+
+    <!-- Invoice Lines Table -->
+    <div class="table-responsive mb-3">
+      <table class="table table-hover table-bordered align-middle">
+        <thead class="table-secondary text-dark">
+          <tr class="text-center">
+            <th>ID</th>
+            <th>Item Name</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody formArrayName="invoiceLines">
+          <tr
+            *ngFor="let line of invoiceLines.controls; let i = index"
+            [formGroupName]="i"
+            class="text-center"
+          >
+            <td>{{ i + 1 }}</td>
+            <td>
+              <input
+                type="text"
+                class="form-control"
+                formControlName="itemName"
+              />
+            </td>
+            <td>
+              <input
+                type="number"
+                class="form-control"
+                formControlName="quantity"
+              />
+            </td>
+            <td>
+              <input
+                type="number"
+                class="form-control"
+                formControlName="price"
+              />
+            </td>
+            <td>
+              <button
+                type="button"
+                class="btn btn-danger btn-sm"
+                (click)="removeItem(i)"
+              >
+                Remove
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Add Item Button -->
+    <div class="mb-3">
+      <button type="button" class="btn btn-success" (click)="addNewItem()">
+        + Add Item
+      </button>
+    </div>
+
+    <!-- Tax & Save -->
+    <div class="row g-3 mb-3">
+      <div class="col-lg-4">
+        <label class="form-label">Tax</label>
+        <input type="number" class="form-control" formControlName="tax" />
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between mt-4">
+      <button
+        routerLink="/user/invoices"
+        type="button"
+        class="btn btn-secondary"
+      >
+        Back
+      </button>
+      <button type="submit" class="btn btn-success">Save Invoice</button>
+    </div>
+  </div>
+</form>

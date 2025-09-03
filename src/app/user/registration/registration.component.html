@@ -1,0 +1,163 @@
+<div class="container">
+  <div class="row vh-100 align-items-center">
+    <div class="col-lg-4 offset-lg-4 col-md-8 offset-md-2 col-10 offset-1">
+      <div
+        class="rounded-4 border-0 shadow-lg bg-white"
+        style="min-height: 450px"
+      >
+        <div class="d-flex justify-content-start align-items-center">
+          <div class="p-5 w-100">
+            <div class="mb-4 h2 text-success">Sign Up</div>
+            <form [formGroup]="newUser" (ngSubmit)="onSubmit()">
+              <div class="mb-3">
+                <input
+                  class="form-control bg-body-secondary"
+                  placeholder="Full Name"
+                  formControlName="fullName"
+                  [class.is-invalid]="
+                    newUser.get('fullName')?.invalid &&
+                    newUser.get('fullName')?.touched
+                  "
+                />
+                <div
+                  class="invalid-feedback"
+                  *ngIf="
+                    newUser.get('fullName')?.invalid &&
+                    newUser.get('fullName')?.touched
+                  "
+                >
+                  <div *ngIf="newUser.get('fullName')?.errors?.['required']">
+                    Full name is required
+                  </div>
+                  <div *ngIf="newUser.get('fullName')?.errors?.['minlength']">
+                    Full name must be at least 2 characters
+                  </div>
+                </div>
+              </div>
+              <div class="mb-3">
+                <input
+                  class="form-control bg-body-secondary"
+                  placeholder="Username"
+                  formControlName="userName"
+                  [class.is-invalid]="
+                    newUser.get('userName')?.invalid &&
+                    newUser.get('userName')?.touched
+                  "
+                />
+                <div
+                  class="invalid-feedback"
+                  *ngIf="
+                    newUser.get('userName')?.invalid &&
+                    newUser.get('userName')?.touched
+                  "
+                >
+                  <div *ngIf="newUser.get('userName')?.errors?.['required']">
+                    Username is required
+                  </div>
+                  <div *ngIf="newUser.get('userName')?.errors?.['minlength']">
+                    Username must be at least 3 characters
+                  </div>
+                </div>
+              </div>
+              <div class="mb-3">
+                <input
+                  class="form-control bg-body-secondary"
+                  placeholder="Email"
+                  formControlName="email"
+                  [class.is-invalid]="
+                    newUser.get('email')?.invalid &&
+                    newUser.get('email')?.touched
+                  "
+                />
+                <div
+                  class="invalid-feedback"
+                  *ngIf="
+                    newUser.get('email')?.invalid &&
+                    newUser.get('email')?.touched
+                  "
+                >
+                  <div *ngIf="newUser.get('email')?.errors?.['required']">
+                    Email is required
+                  </div>
+                  <div *ngIf="newUser.get('email')?.errors?.['email']">
+                    Please enter a valid email
+                  </div>
+                </div>
+              </div>
+              <div class="mb-3">
+                <input
+                  type="password"
+                  class="form-control bg-body-secondary"
+                  placeholder="Password"
+                  formControlName="password"
+                  [class.is-invalid]="
+                    newUser.get('password')?.invalid &&
+                    newUser.get('password')?.touched
+                  "
+                />
+                <div
+                  class="invalid-feedback"
+                  *ngIf="
+                    newUser.get('password')?.invalid &&
+                    newUser.get('password')?.touched
+                  "
+                >
+                  <div *ngIf="newUser.get('password')?.errors?.['required']">
+                    Password is required
+                  </div>
+                  <div *ngIf="newUser.get('password')?.errors?.['minlength']">
+                    Password must be at least 6 characters
+                  </div>
+                </div>
+              </div>
+              <div class="mb-3">
+                <input
+                  type="password"
+                  class="form-control bg-body-secondary"
+                  placeholder="Confirm password"
+                  formControlName="confirmPassword"
+                  [class.is-invalid]="
+                    newUser.get('confirmPassword')?.invalid &&
+                    newUser.get('confirmPassword')?.touched
+                  "
+                />
+                <div
+                  class="invalid-feedback"
+                  *ngIf="
+                    newUser.get('confirmPassword')?.invalid &&
+                    newUser.get('confirmPassword')?.touched
+                  "
+                >
+                  <div
+                    *ngIf="newUser.get('confirmPassword')?.errors?.['required']"
+                  >
+                    Please confirm your password
+                  </div>
+                </div>
+              </div>
+              <div
+                class="mb-3"
+                *ngIf="newUser.errors?.['passwordMismatch'] && newUser.get('confirmPassword')?.touched"
+              >
+                <div class="text-danger small">Passwords do not match</div>
+              </div>
+              <div class="mt-4">
+                <button
+                  type="submit"
+                  class="btn btn-success w-100 rounded-3"
+                  [disabled]="newUser.invalid"
+                >
+                  Register
+                </button>
+              </div>
+            </form>
+            <div class="d-flex justify-content-center mt-4 gap-2">
+              <p class="">Already Have an Account?</p>
+              <a routerLink="/user/login" class="mt-0">Login Here</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
